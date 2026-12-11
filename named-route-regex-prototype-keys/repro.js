@@ -1,0 +1,10 @@
+// getNamedRouteRegex mishandles params named like Object.prototype members
+const { getNamedRouteRegex } = require('next/dist/shared/lib/router/utils/route-regex')
+console.log('next', require('next/package.json').version)
+const a = getNamedRouteRegex('/a/[id]', { prefixRouteKeys: true })
+console.log('[id]          namedRegex:', a.namedRegex, ' pathToRegexpPattern:', a.pathToRegexpPattern)
+const b = getNamedRouteRegex('/a/[constructor]', { prefixRouteKeys: true })
+console.log('[constructor] namedRegex:', b.namedRegex, ' pathToRegexpPattern:', b.pathToRegexpPattern)
+const c = getNamedRouteRegex('/a/[toString]', { backreferenceDuplicateKeys: true })
+console.log('[toString]    namedRegex:', c.namedRegex)
+console.log("  matches '/a/x':", new RegExp(c.namedRegex).test('/a/x'), " matches '/a/k<toString>':", new RegExp(c.namedRegex).test('/a/k<toString>'))

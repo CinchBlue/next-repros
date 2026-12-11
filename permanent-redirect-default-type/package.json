@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": { "start": "node repro.js" },
+  "dependencies": { "next": "16.5.1", "react": "19.2.3", "react-dom": "19.2.3" }
+}
